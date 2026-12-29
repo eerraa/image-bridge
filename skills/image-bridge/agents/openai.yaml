@@ -1,0 +1,6 @@
+interface:
+  display_name: "Image Bridge"
+  short_description: "Generate and edit images from the command line"
+  default_prompt: "Use $image-bridge to create an image and save it in this project."
+policy:
+  allow_implicit_invocation: true

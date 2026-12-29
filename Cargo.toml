@@ -1,0 +1,38 @@
+[package]
+name = "image-bridge"
+version = "0.1.4"
+edition = "2024"
+rust-version = "1.89"
+description = "Agent skill and CLI for generating and editing images with GPT Image, with opt-in, pluggable fallbacks"
+license = "MIT"
+readme = "README.md"
+keywords = ["agent-skills", "image-generation", "openai", "cli"]
+categories = ["command-line-utilities"]
+publish = false
+
+[dependencies]
+base64 = "0.22"
+clap = { version = "4.5", features = ["derive"] }
+rpassword = "7"
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+tempfile = "3"
+toml = "0.9"
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+url = "2"
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3.6", default-features = false, features = ["windows-native"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3.6", default-features = false, features = ["apple-native"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+keyring = { version = "3.6", default-features = false, features = ["async-secret-service", "async-io", "crypto-rust"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
